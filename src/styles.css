@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #0F62FE;
+  --brand-cyan: #1ABBE2;
+  --ink-900: #111434;
+  --surface: #FFFFFF;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+.mi  { font-family: 'Material Icons'; font-weight: normal; font-style: normal; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; }
+.mio { font-family: 'Material Icons Outlined'; font-weight: normal; font-style: normal; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; }
+.msr { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+/* Scrollbar polish */
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(17,20,52,.12); border-radius: 999px; }
+.scroll-thin::-webkit-scrollbar-thumb:hover { background: rgba(17,20,52,.22); }
+
+/* Utility: subtle border */
+.hairline { border: 1px solid rgba(17,20,52,0.08); }
+.hairline-b { border-bottom: 1px solid rgba(17,20,52,0.08); }
+.hairline-r { border-right: 1px solid rgba(17,20,52,0.08); }
+.hairline-t { border-top: 1px solid rgba(17,20,52,0.08); }
+.hairline-l { border-left: 1px solid rgba(17,20,52,0.08); }
+
+/* Animated gradient for AI callouts */
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.ai-gradient {
+  background: linear-gradient(90deg, #EBF2FF 0%, #E7F8FC 25%, #EBF2FF 50%, #E7F8FC 75%, #EBF2FF 100%);
+  background-size: 200% 100%;
+  animation: shimmer 8s linear infinite;
+}
+.ai-border {
+  background-image:
+    linear-gradient(white, white),
+    linear-gradient(90deg, #0F62FE 0%, #1ABBE2 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border: 1.5px solid transparent;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(90deg, #0F62FE 0%, #1ABBE2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pulsing dot for live */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .55; transform: scale(1.35); }
+}
+.live-dot::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 999px;
+  background: #1DB767; margin-right: 6px; animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+/* Input reset */
+input:focus, textarea:focus, select:focus { outline: none; }
+
+/* Gridded wallpaper background used on login */
+.grid-bg {
+  background-color: #F5F8FF;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(15,98,254,.08), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(26,187,226,.10), transparent 40%),
+    linear-gradient(rgba(15,98,254,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,98,254,.05) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+}
+
+/* Animation delay utilities for staggered effects */
+.animation-delay-200 {
+  animation-delay: 0.2s !important;
+}
+.animation-delay-400 {
+  animation-delay: 0.4s !important;
+}
